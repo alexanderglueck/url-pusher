@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build script for the server's deploy-app webhook (run with APP set, CWD = repo root).
 # Required because this Dockerfile is multi-stage: a plain `docker build` would build
-# the LAST stage (testing: dev deps + xdebug) instead of production.
+# the LAST stage (testing: dev deps) instead of production.
 set -euo pipefail
 APP="${APP:-url-pusher}"
 

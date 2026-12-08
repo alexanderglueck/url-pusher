@@ -25,15 +25,17 @@ COPY resources ./resources
 RUN npm run build
 
 # ---- Shared PHP-FPM runtime -------------------------------------------------
-FROM php:8.5-fpm AS base
+FROM php:8.6-fpm AS base
 WORKDIR /app
 
 # Single cached download, already executable (no chmod/sync step needed).
 ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
+# php:8.6 images no longer ship mbstring, so it is installed here.
 RUN install-php-extensions \
     bcmath \
     gd \
     intl \
+    mbstring \
     opcache \
     pcntl \
     pdo_mysql \
@@ -90,7 +92,9 @@ CMD ["php-fpm"]
 # Source code, vendor and node_modules are bind-mounted from the host
 # (see docker-compose.yml), so nothing application-specific is baked in here.
 FROM base AS dev
-RUN install-php-extensions xdebug pcov
+# xdebug and pcov are left out for now: PECL has no PHP 8.6 release of either,
+# so they cannot be installed and code coverage is unavailable. Put them back
+# (RUN install-php-extensions xdebug pcov) once PECL has 8.6 releases.
 RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 USER dockeruser
 CMD ["php-fpm"]
