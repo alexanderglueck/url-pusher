@@ -106,4 +106,6 @@ COPY --chown=dockeruser . .
 COPY --from=vendor-dev --chown=dockeruser /app/vendor ./vendor
 COPY --from=assets --chown=dockeruser /app/public/build ./public/build
 USER dockeruser
-CMD ["vendor/bin/phpunit"]
+# /app itself belongs to root, so PHPUnit cannot record its run history there, and
+# since 13.5 that warning fails the run.
+CMD ["vendor/bin/phpunit", "--do-not-record-test-run-history"]
