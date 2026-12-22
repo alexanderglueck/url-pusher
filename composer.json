@@ -16,7 +16,7 @@
         "laravel/jetstream": "^5.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
-        "livewire/livewire": "^3.0",
+        "livewire/livewire": "^4.0",
         "tightenco/ziggy": "^2.0"
     },
     "require-dev": {
