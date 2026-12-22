@@ -16,7 +16,7 @@
 FROM composer:2.11 AS composer-bin
 
 # ---- Front-end assets -------------------------------------------------------
-FROM node:24-alpine AS assets
+FROM node:26-alpine AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
